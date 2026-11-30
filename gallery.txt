@@ -1,6 +1,11 @@
+name: porsche gt3 mountain sunset
+prompt: porsche, porsche 911, gt3, sports car, supercar, coupe, rear spoiler, wing, grey car, gray car, dark grey car, mountain road, winding road, alpine road, sunset, dusk, golden hour, dramatic sky, clouds, sun rays, pine trees, forest, landscape, car photography, car wallpaper, automotive photography, scenic drive, road trip, aesthetic car, sport mashina, kulrang mashina, tog' yo'li, quyosh botishi, bulutlar, dramatik osmon, tabiat manzarasi, mashina rasmi, oboy, telefon oboy, 4k oboy, avto estetika, sayohat, tezkor mashina
+photo: https://gallery.dexo.dpdns.org/1796061483778.jpg
+
+
 name: 4K Neon Cyberpunk Aesthetic Wallpaper for iPhone & Android
 prompt: cyberpunk, neon cyberpunk, neon street, night street, cyber city, futuristic city, neon lights, glowing signs, cyan and pink, cyan and magenta, wet street, rain reflection, wet asphalt, dark aesthetic, neon aesthetic, cyberpunk aesthetic, night aesthetic, futuristic aesthetic, phone wallpaper, mobile wallpaper, lockscreen wallpaper, 4k wallpaper, hd wallpaper, vertical wallpaper, urban night, tech aesthetic, sci-fi city, kiberpank, neon ko'cha, tungi ko'cha, futuristik shahar, neon chiroqlar, yorug'lik aksi, yomg'irli ko'cha, qorong'u estetika, neon estetika, kiber estetika, telefon oboy, mobil oboy, qulf ekrani oboy, 4k oboy
-photo: 1796050784787.jpg
+photo: https://gallery.dexo.dpdns.org/1796050784787.jpg
 
 
 name: girl selfie aesthetic
