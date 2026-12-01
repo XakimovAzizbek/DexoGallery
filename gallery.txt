@@ -1,3 +1,8 @@
+name: samarkand registan children traditional clothes
+prompt: samarkand, registan, registan square, uzbekistan, uzbek architecture, madrasa, turquoise dome, tilework, islamic architecture, historical place, silk road, children, kids running, happy kids, smiling children, traditional clothes, national costume, chopon, atlas, ikat, skullcap, doppi, flying birds, pigeons, sunny day, warm light, travel photography, cultural photography, aesthetic photo, wallpaper, samarqand, registoni, o'zbekiston, milliy kiyim, chopon, atlas, do'ppi, bolalar, kulayotgan bolalar, tarixiy obida, sayohat, madaniyat, rasm, oboy
+photo: https://gallery.dexo.dpdns.org/1796093532405.jpg
+
+
 name: porsche gt3 mountain sunset
 prompt: porsche, porsche 911, gt3, sports car, supercar, coupe, rear spoiler, wing, grey car, gray car, dark grey car, mountain road, winding road, alpine road, sunset, dusk, golden hour, dramatic sky, clouds, sun rays, pine trees, forest, landscape, car photography, car wallpaper, automotive photography, scenic drive, road trip, aesthetic car, sport mashina, kulrang mashina, tog' yo'li, quyosh botishi, bulutlar, dramatik osmon, tabiat manzarasi, mashina rasmi, oboy, telefon oboy, 4k oboy, avto estetika, sayohat, tezkor mashina
 photo: https://gallery.dexo.dpdns.org/1796061483778.jpg
