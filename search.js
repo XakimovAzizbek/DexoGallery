@@ -1,15 +1,73 @@
-const IMAGES_DIR = "";
+/* ================= UMUMIY SOZLAMALAR ================= */
+const IMAGES_DIR = "";   // APK ichidagi rasmlar papkasi (masalan "images/")
+// APK ichida rasm topilmasa, shu manzildan olinadi (oxirida / bo'lsin). Kerak bo'lmasa "" qiling.
+const REMOTE_IMAGES_BASE = "https://github.com/XakimovAzizbek/DexoGallery/releases/download/1/";
+// gallery.txt ni internetdan ham olish uchun to'g'ridan-to'g'ri havola (ixtiyoriy). Masalan raw.githubusercontent.com havolasi.
+const REMOTE_GALLERY_URL = "";
 const SAVED_KEY = "dexo_saved_pins";
+const GALLERY_CACHE_KEY = "dexo_gallery_cache";
 
-function resolveImageSrc(photo) {
-  if (/^https?:\/\//i.test(photo)) return photo;
-  return IMAGES_DIR + photo;
+/* ================= YORDAMCHI FUNKSIYALAR ================= */
+function isRemote(u) {
+  return /^https?:\/\//i.test(u);
 }
 
-let allItems = [];
+function resolveImageSrc(photo) {
+  if (isRemote(photo)) return photo;
+  return IMAGES_DIR + encodeURI(photo);
+}
+
+function remoteImageSrc(photo) {
+  if (isRemote(photo)) return photo;
+  return REMOTE_IMAGES_BASE ? REMOTE_IMAGES_BASE + encodeURI(photo) : "";
+}
+
+function lsGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function lsSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+
+/* fetch() APK (file://) ichida ishlamaydi, shuning uchun XMLHttpRequest ishlatamiz */
+function xhrText(url, timeout) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("GET", url, true);
+    x.timeout = timeout || 10000;
+    x.onload = () => {
+      const ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && x.responseText);
+      if (ok) resolve(x.responseText);
+      else reject(new Error("HTTP " + x.status));
+    };
+    x.onerror = () => reject(new Error("network"));
+    x.ontimeout = () => reject(new Error("timeout"));
+    x.send();
+  });
+}
+
+function fetchBlob(url) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open("GET", url, true);
+    x.responseType = "blob";
+    x.timeout = 20000;
+    x.onload = () => {
+      const ok = x.response && (x.status === 0 || (x.status >= 200 && x.status < 300));
+      if (ok) resolve(x.response);
+      else reject(new Error("HTTP " + x.status));
+    };
+    x.onerror = () => reject(new Error("network"));
+    x.ontimeout = () => reject(new Error("timeout"));
+    x.send();
+  });
+}
 
 function parseGalleryText(text) {
   return text
+    .replace(/^\uFEFF/, "")
+    .replace(/\r/g, "")
     .split(/\n\s*\n/)
     .map(block => {
       const item = {};
@@ -21,27 +79,137 @@ function parseGalleryText(text) {
         if (key) item[key] = value;
       });
       return item;
-    })
-    .filter(item => item.photo);
+    });
 }
 
+/* gallery.txt ni yuklash: 1) APK/lokal  2) internet  3) oxirgi saqlangan nusxa */
 async function loadGallery() {
-  const res = await fetch("gallery.txt");
-  const text = await res.text();
-  return parseGalleryText(text);
+  const sources = ["gallery.txt"];
+  if (REMOTE_GALLERY_URL) sources.push(REMOTE_GALLERY_URL);
+
+  for (const src of sources) {
+    try {
+      let url = src;
+      if (isRemote(src)) url += (src.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const text = await xhrText(url, 10000);
+      if (text && text.trim()) {
+        lsSet(GALLERY_CACHE_KEY, text);
+        return parseGalleryText(text);
+      }
+    } catch (e) {}
+  }
+
+  const cached = lsGet(GALLERY_CACHE_KEY);
+  if (cached) return parseGalleryText(cached);
+  throw new Error("gallery.txt yuklanmadi");
 }
 
 function getSaved() {
   try {
-    return JSON.parse(localStorage.getItem(SAVED_KEY)) || [];
-  } catch {
+    return JSON.parse(lsGet(SAVED_KEY)) || [];
+  } catch (e) {
     return [];
   }
 }
 
 function setSaved(list) {
-  localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+  lsSet(SAVED_KEY, JSON.stringify(list));
 }
+
+/* Rasmni avval lokal, xato bo'lsa internetdan yuklaydi */
+function setupImage(img, photo) {
+  const local = resolveImageSrc(photo);
+  const remote = remoteImageSrc(photo);
+  let triedRemote = isRemote(photo) || !remote || local === remote;
+
+  img.onerror = () => {
+    if (!triedRemote) {
+      triedRemote = true;
+      img.src = remote;
+    } else {
+      img.onerror = null;
+      img.style.minHeight = "140px";
+      img.style.background = "#222";
+    }
+  };
+  img.src = local;
+}
+
+/* Rasmni telefon galereyasiga saqlash */
+async function downloadImage(item) {
+  const local = resolveImageSrc(item.photo);
+  const remote = remoteImageSrc(item.photo);
+  const httpUrl = isRemote(local) ? local : remote;
+  const fileName = (item.photo.split("/").pop().split("?")[0]) || "image.jpg";
+
+  // 1) APK (native) ko'prik bo'lsa: Android.saveImage(url, fileName)
+  try {
+    if (window.Android && typeof window.Android.saveImage === "function") {
+      const abs = new URL(httpUrl || local, location.href).href;
+      window.Android.saveImage(abs, fileName);
+      showToast("Rasm galereyaga saqlanmoqda");
+      return;
+    }
+  } catch (e) {}
+
+  // 2) Telegram Mini App
+  try {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && typeof tg.downloadFile === "function" && httpUrl &&
+        tg.isVersionAtLeast && tg.isVersionAtLeast("8.0")) {
+      tg.downloadFile({ url: httpUrl, file_name: fileName });
+      return;
+    }
+  } catch (e) {}
+
+  // 3) Brauzer / WebView: blob olib, ulashish yoki yuklab olish
+  showToast("Rasm saqlanmoqda...");
+  for (const url of [local, remote].filter(Boolean)) {
+    try {
+      const blob = await fetchBlob(url);
+      let file = null;
+      try { file = new File([blob], fileName, { type: blob.type || "image/jpeg" }); } catch (e) {}
+
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+        return;
+      }
+
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 10000);
+      showToast("Rasm yuklab olindi");
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+
+  // 4) Oxirgi chora: rasmni ochish (bosib turib saqlash mumkin)
+  const openUrl = httpUrl || local;
+  if (!window.open(openUrl, "_blank")) location.href = openUrl;
+  showToast("Rasm ochildi. Bosib turib saqlang");
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+function closeAllPopups() {
+  document.querySelectorAll(".pin-popup").forEach(p => (p.hidden = true));
+}
+
+let allItems = [];
 
 function savePin(item) {
   const saved = getSaved();
@@ -54,26 +222,12 @@ function savePin(item) {
   showToast("Pin saqlandi");
 }
 
-function downloadImage(item) {
-  const a = document.createElement("a");
-  a.href = resolveImageSrc(item.photo);
-  a.download = item.photo;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  showToast("Rasm galereyaga saqlanmoqda");
-}
-
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.remove("show"), 1800);
-}
-
-function closeAllPopups() {
-  document.querySelectorAll(".pin-popup").forEach(p => (p.hidden = true));
+/* Rasmni view.html da ochish */
+function openView(item) {
+  const src = isRemote(item.photo)
+    ? item.photo
+    : (remoteImageSrc(item.photo) || resolveImageSrc(item.photo));
+  location.href = "view.html?img=" + encodeURIComponent(src);
 }
 
 function createPinCard(item) {
@@ -81,9 +235,10 @@ function createPinCard(item) {
   pin.className = "pin";
 
   const img = document.createElement("img");
-  img.src = resolveImageSrc(item.photo);
   img.loading = "lazy";
   img.alt = item.name || "";
+  img.draggable = false;
+  setupImage(img, item.photo);
 
   const menuBtn = document.createElement("button");
   menuBtn.className = "pin-menu-btn";
@@ -124,6 +279,17 @@ function createPinCard(item) {
   caption.textContent = item.name || "";
 
   pin.append(img, menuBtn, popup, caption);
+
+  // Uzoq bosganda link/menyu chiqmasin
+  pin.addEventListener("contextmenu", e => e.preventDefault());
+  pin.addEventListener("dragstart", e => e.preventDefault());
+
+  // Bir marta bosilganda rasm view.html da ochiladi
+  pin.addEventListener("click", e => {
+    if (e.target.closest(".pin-menu-btn, .pin-popup")) return;
+    openView(item);
+  });
+
   return pin;
 }
 
@@ -154,7 +320,14 @@ function search(query) {
 }
 
 async function init() {
-  allItems = await loadGallery();
+  const empty = document.getElementById("emptyState");
+  try {
+    allItems = (await loadGallery()).filter(item => item.photo);
+  } catch (err) {
+    empty.hidden = false;
+    empty.textContent = "Rasmlarni yuklashda xatolik.";
+    return;
+  }
   const input = document.getElementById("searchInput");
   input.addEventListener("input", () => search(input.value));
   input.focus();

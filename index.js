@@ -302,6 +302,14 @@ function createAdPinCard() {
 }
 
 /* ================= PIN KARTA ================= */
+/* Rasmni view.html da ochish */
+function openView(item) {
+  const src = isRemote(item.photo)
+    ? item.photo
+    : (remoteImageSrc(item.photo) || resolveImageSrc(item.photo));
+  location.href = "view.html?img=" + encodeURIComponent(src);
+}
+
 function createPinCard(item) {
   const pin = document.createElement("div");
   pin.className = "pin";
@@ -309,6 +317,7 @@ function createPinCard(item) {
   const img = document.createElement("img");
   img.loading = "lazy";
   img.alt = item.name || "";
+  img.draggable = false;
   setupImage(img, item.photo);
 
   const menuBtn = document.createElement("button");
@@ -350,6 +359,17 @@ function createPinCard(item) {
   caption.textContent = item.name || "";
 
   pin.append(img, menuBtn, popup, caption);
+
+  // Uzoq bosganda link/menyu chiqmasin
+  pin.addEventListener("contextmenu", e => e.preventDefault());
+  pin.addEventListener("dragstart", e => e.preventDefault());
+
+  // Bir marta bosilganda rasm view.html da ochiladi
+  pin.addEventListener("click", e => {
+    if (e.target.closest(".pin-menu-btn, .pin-popup")) return;
+    openView(item);
+  });
+
   return pin;
 }
 

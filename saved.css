@@ -50,10 +50,22 @@ body{
   background:var(--card);
 }
 
+.pin{
+  cursor:pointer;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
 .pin img{
   width:100%;
   display:block;
   border-radius:var(--radius);
+  pointer-events:none;
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+  user-select:none;
 }
 
 .pin-menu-btn{
