@@ -147,7 +147,7 @@ async function downloadImage(item) {
     if (window.Android && typeof window.Android.saveImage === "function") {
       const abs = new URL(httpUrl || local, location.href).href;
       window.Android.saveImage(abs, fileName);
-      showToast("Rasm galereyaga saqlanmoqda");
+      showToast(t("toast_saving_native"));
       return;
     }
   } catch (e) {}
@@ -163,7 +163,7 @@ async function downloadImage(item) {
   } catch (e) {}
 
   // 3) Brauzer / WebView: blob olib, ulashish yoki yuklab olish
-  showToast("Rasm saqlanmoqda...");
+  showToast(t("toast_saving"));
   for (const url of [local, remote].filter(Boolean)) {
     try {
       const blob = await fetchBlob(url);
@@ -183,7 +183,7 @@ async function downloadImage(item) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(objUrl), 10000);
-      showToast("Rasm yuklab olindi");
+      showToast(t("toast_saved"));
       return;
     } catch (e) {
       if (e && e.name === "AbortError") return;
@@ -193,7 +193,7 @@ async function downloadImage(item) {
   // 4) Oxirgi chora: rasmni ochish (bosib turib saqlash mumkin)
   const openUrl = httpUrl || local;
   if (!window.open(openUrl, "_blank")) location.href = openUrl;
-  showToast("Rasm ochildi. Bosib turib saqlang");
+  showToast(t("toast_opened"));
 }
 
 function showToast(msg) {
@@ -213,7 +213,7 @@ function removePin(item) {
   const saved = getSaved().filter(p => p.photo !== item.photo);
   setSaved(saved);
   render(saved);
-  showToast("Pin o'chirildi");
+  showToast(t("toast_pin_removed"));
 }
 
 /* Rasmni view.html da ochish */
@@ -236,7 +236,7 @@ function createPinCard(item) {
 
   const menuBtn = document.createElement("button");
   menuBtn.className = "pin-menu-btn";
-  menuBtn.setAttribute("aria-label", "Ko'proq");
+  menuBtn.setAttribute("aria-label", "...");
   menuBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>`;
 
   const popup = document.createElement("div");
@@ -244,7 +244,8 @@ function createPinCard(item) {
   popup.hidden = true;
 
   const saveGalleryBtn = document.createElement("button");
-  saveGalleryBtn.textContent = "Rasmni galereyaga saqlash";
+  saveGalleryBtn.dataset.i18n = "menu_save_gallery";
+  saveGalleryBtn.textContent = t("menu_save_gallery");
   saveGalleryBtn.onclick = e => {
     e.stopPropagation();
     downloadImage(item);
@@ -253,7 +254,8 @@ function createPinCard(item) {
 
   const removeBtn = document.createElement("button");
   removeBtn.className = "danger";
-  removeBtn.textContent = "Pinni o'chirish";
+  removeBtn.dataset.i18n = "menu_remove_pin";
+  removeBtn.textContent = t("menu_remove_pin");
   removeBtn.onclick = e => {
     e.stopPropagation();
     removePin(item);
