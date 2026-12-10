@@ -261,27 +261,44 @@ function savePin(item) {
 /* ================= REKLAMA ================= */
 const AD_LINK = "https://uplcm.com/4/12389130";
 
-function openAdLink() {
-  const tg = window.Telegram && window.Telegram.WebApp;
-  // initData faqat Telegram ichida to'ladi
-  if (tg && tg.initData && tg.openLink) {
-    tg.openLink(AD_LINK);
-  } else {
-    window.open(AD_LINK, "_blank", "noopener,noreferrer");
-  }
+function fitAdFrame(box, frame) {
+  const boxW = box.clientWidth;
+  const boxH = box.clientHeight;
+  if (!boxW || !boxH) return;
+
+  const virtualW = 380;
+  const scale = Math.min(1, boxW / virtualW);
+  frame.style.width = virtualW + "px";
+  frame.style.height = (boxH / scale) + "px";
+  frame.style.transform = `scale(${scale})`;
 }
 
 function createAdPinCard() {
   const pin = document.createElement("div");
   pin.className = "pin ad-pin";
 
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "ad-box ad-link";
-  btn.innerHTML = `<span class="ad-label" data-i18n="ad_label">${t("ad_label")}</span><span class="ad-icon">↗</span>`;
-  btn.addEventListener("click", openAdLink);
+  const box = document.createElement("div");
+  box.className = "ad-box ad-link";
 
-  pin.appendChild(btn);
+  const label = document.createElement("span");
+  label.className = "ad-label";
+  label.dataset.i18n = "ad_label";
+  label.textContent = t("ad_label");
+
+  const frame = document.createElement("iframe");
+  frame.className = "ad-frame";
+  frame.src = AD_LINK;
+  frame.loading = "lazy";
+  frame.title = "Advertisement";
+  frame.setAttribute("scrolling", "auto");
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
+
+  box.append(label, frame);
+  pin.appendChild(box);
+
+  requestAnimationFrame(() => fitAdFrame(box, frame));
+  window.addEventListener("resize", () => fitAdFrame(box, frame));
+
   return pin;
 }
 
