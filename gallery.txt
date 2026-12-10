@@ -1,3 +1,8 @@
+name: japanese zen garden cherry blossoms pond
+prompt: japanese garden, zen garden, minimalist garden, sakura, cherry blossoms, pink blossoms, spring blossoms, pond, koi pond, koi fish, stone bridge, lantern, stone lantern, bamboo, gravel ripples, raked gravel, moss stones, rocks, morning mist, dawn, soft light, serene, peaceful, calm aesthetic, nature photography, aesthetic wallpaper, phone wallpaper, desktop wallpaper, 4k wallpaper, yapon bog'i, zen bog', sakura gullari, pushti gullar, hovuz, tosh ko'prik, tosh chiroq, bambuk, moxli toshlar, tonggi tuman, sokin manzara, tabiat rasmi, oboy, telefon oboy, 4k oboy
+photo: https://gallery.dexo.dpdns.org/1796919733125.jpg
+
+
 name: cyberpunk rainy cafe night city
 prompt: cyberpunk, cyberpunk cafe, futuristic cafe, neon cafe, cozy cyberpunk, sci-fi cafe, night city, rainy window, rain on glass, city skyline, flying cars, neon lights, glowing neon, cyan and pink, warm lights, amber lighting, coffee cup, steaming coffee, hot coffee, wooden table, indoor plants, cozy interior, dark aesthetic, neon aesthetic, cyberpunk aesthetic, futuristic aesthetic, night aesthetic, lofi aesthetic, wallpaper, phone wallpaper, desktop wallpaper, 4k wallpaper, digital art, kiberpank, kiberpank kafe, futuristik kafe, tungi shahar, yomg'irli oyna, neon chiroqlar, issiq kofe, yog'och stol, qulay ichki makon, qorong'u estetika, neon estetika, oboy, telefon oboy, 4k oboy
 photo: https://gallery.dexo.dpdns.org/1796094046705.jpg
