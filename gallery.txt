@@ -1,3 +1,9 @@
+name: high speed train mountain bridge valley
+prompt: high speed train, bullet train, modern train, train bridge, railway bridge, viaduct, train travel, green valley, farmland, fields, trees, mountains, mountain range, golden hour, sunset light, soft clouds, sky, central asia, uzbekistan, transport, modern infrastructure, travel photography, landscape photography, aesthetic wallpaper, phone wallpaper, desktop wallpaper, 4k wallpaper, tezyurar poyezd, poyezd, ko'prik, temir yo'l, vodiy, yashil maydonlar, tog'lar, quyosh botishi, bulutlar, sayohat, manzara, rasm, oboy, telefon oboy, 4k oboy
+photo: https://gallery.dexo.dpdns.org/1796968718883.jpg
+
+ads: on
+
 name: mountain yurt shepherd central asia
 prompt: yurt, nomad yurt, traditional yurt, central asia, uzbekistan, kyrgyzstan, mountain valley, alpine valley, snowy mountains, snow peaks, shepherd, herder, horses, sheep, flock of sheep, campfire, cauldron, smoke, traditional hat, telpak, fur hat, green meadow, pasture, nature photography, cultural photography, travel photography, aesthetic wallpaper, phone wallpaper, desktop wallpaper, 4k wallpaper, o'tov, tog' vodiysi, qorli tog'lar, cho'pon, otlar, qo'ylar, qozon, o'choq, telpak, tabiat rasmi, sayohat, oboy, telefon oboy, 4k oboy
 photo: https://gallery.dexo.dpdns.org/1796968423644.jpg
