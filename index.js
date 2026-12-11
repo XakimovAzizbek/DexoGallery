@@ -259,7 +259,7 @@ function savePin(item) {
 }
 
 /* ================= REKLAMA ================= */
-const AD_LINK = "https://uplcm.com/4/12389130";
+const AD_LINK = "https://asiafilm.org/4/a60a6b2653d0de75838037d5fa8d667d";
 
 function fitAdFrame(box, frame) {
   const boxW = box.clientWidth;
