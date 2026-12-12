@@ -1,3 +1,8 @@
+name: matte black sports sedan modern glass building dusk
+prompt: matte black sports sedan, black sports car, performance sedan, modern architecture, glass building, steel and glass structure, dusk, evening dusk, twilight, golden interior lights, warm building glow, wet pavement, rain puddles, wet asphalt, ground reflections, reflections on wet road, aggressive car design, black wheels, dark aesthetic, luxury automotive photography, architectural background, moody lighting, cool twilight sky, car wallpaper, aesthetic car, 4k wallpaper, phone wallpaper, desktop wallpaper, mat qora mashina, sport sedan, zamonaviy bino, shisha bino, oqshom, quyosh botgandan keyin, iliq chiroqlar, nam yo'l, yomg'ir ko'lmaklari, aks etish, avto estetika, oboy, 4k oboy
+photo: https://gallery.dexo.dpdns.org/1797063607013.jpg
+
+
 name: midnight desert oasis lanterns starry sky
 prompt: desert oasis, oasis, desert night, night desert, palm trees, sand dunes, dunes, starry sky, stars, full moon, moonlight, night sky, glowing lanterns, lanterns, warm lights, water reflection, reflection in water, calm water, pond, desert lake, serene night, peaceful night, night aesthetic, aesthetic wallpaper, phone wallpaper, desktop wallpaper, 4k wallpaper, cho'l vohasi, voha, tungi cho'l, palma daraxtlari, qum barxanlari, yulduzli osmon, to'lin oy, oy nuri, yonib turgan fonarlar, suv aksi, sokin tun, rasm, oboy, telefon oboy, 4k oboy
 photo: https://gallery.dexo.dpdns.org/1796973054336.jpg
