@@ -17,7 +17,7 @@ from content import T, ART, ARTICLES
 
 # ====================== SOZLAMALAR (shularni o'zgartiring) ======================
 SITE_URL = "https://gallery.dexo.dpdns.org"     # oxirida / bo'lmasin
-EMAIL = "contact@your-domain.com"                # <-- HAQIQIY emailingizni yozing
+EMAIL = "xakimovazizbek7777@gmail.com"                # <-- HAQIQIY emailingizni yozing
 ADSENSE_CLIENT = ""                              # tasdiqlangach: "ca-pub-XXXXXXXXXXXXXXXX"
 # ================================================================================
 
