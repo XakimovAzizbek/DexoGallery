@@ -376,14 +376,23 @@ function t(key) {
   return dict[key] !== undefined ? dict[key] : (TRANSLATIONS[DEFAULT_LANG][key] || key);
 }
 
-/* data-i18n, data-i18n-placeholder, data-i18n-aria atributlarini qo'llaydi */
+/* data-i18n, data-i18n-html, data-i18n-placeholder, data-i18n-aria atributlarini qo'llaydi */
+function fillTpl(str, el) {
+  return str.replace(/\{(\w+)\}/g, function (m, k) {
+    return el.dataset && el.dataset[k] !== undefined ? el.dataset[k] : m;
+  });
+}
+
 function applyTranslations() {
   const info = LANGUAGES.find(l => l.code === getLang()) || LANGUAGES[0];
   document.documentElement.lang = info.code;
   document.documentElement.dir = info.rtl ? "rtl" : "ltr";
 
   document.querySelectorAll("[data-i18n]").forEach(el => {
-    el.textContent = t(el.dataset.i18n);
+    el.textContent = fillTpl(t(el.dataset.i18n), el);
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18nHtml);
   });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
     el.placeholder = t(el.dataset.i18nPlaceholder);
@@ -392,7 +401,7 @@ function applyTranslations() {
     el.setAttribute("aria-label", t(el.dataset.i18nAria));
   });
   if (document.body && document.body.dataset.titleKey) {
-    document.title = t(document.body.dataset.titleKey);
+    document.title = t(document.body.dataset.titleKey) + (document.body.dataset.titleSuffix || "");
   }
 }
 
@@ -450,8 +459,12 @@ function initLangPicker(container) {
   refreshButton();
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", applyTranslations);
-} else {
+function bootI18n() {
   applyTranslations();
+  initLangPicker(document.getElementById("langPicker"));
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootI18n);
+} else {
+  bootI18n();
 }

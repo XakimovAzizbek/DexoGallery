@@ -1,0 +1,27 @@
+/* Statik sahifalar (bosh sahifa matni, rasm sahifalari, maqolalar, siyosat) */
+a{color:#7db3ff}
+.logo{color:inherit;text-decoration:none}
+.page{max-width:760px;margin:0 auto;padding:8px 18px 24px;line-height:1.75;font-size:16px;color:#d8d8dc}
+.page h1{font-size:26px;line-height:1.25;margin:18px 0 12px;color:var(--text)}
+.page h2{font-size:19px;margin:26px 0 8px;color:var(--text)}
+.page p{margin:0 0 14px}
+.home-about{max-width:900px;margin-top:24px}
+.intro{max-width:900px;margin:0 auto;padding:4px 16px 14px}
+.intro h1{font-size:22px;line-height:1.3;margin:0 0 6px}
+.intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.back{display:inline-block;margin-top:10px;font-size:14px}
+.hero{width:100%;max-height:75vh;object-fit:contain;border-radius:var(--radius);background:var(--card);display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn{padding:12px 20px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#232326}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.chips li{background:#1c1c1f;border-radius:20px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0;margin:0}
+.related a{display:block;color:var(--muted);font-size:12px;line-height:1.35;text-decoration:none}
+.related img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+.plist{columns:2;column-gap:20px;padding-inline-start:18px;font-size:14px;line-height:1.9}
+@media(min-width:700px){.plist{columns:3}}
+.alist{padding-inline-start:20px;line-height:2}
+.site-footer{max-width:900px;margin:10px auto 0;padding:20px 16px 24px;text-align:center;border-top:1px solid #222;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-bottom:10px}
+.site-footer a{color:var(--muted)}

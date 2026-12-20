@@ -209,42 +209,6 @@ function closeAllPopups() {
   document.querySelectorAll(".pin-popup").forEach(p => (p.hidden = true));
 }
 
-/* ================= INTRO VIDEO ================= */
-(function initIntroSplash() {
-  const splash = document.getElementById("introSplash");
-  const video = document.getElementById("introVideo");
-  if (!splash || !video) return;
-
-  let dismissed = false;
-
-  function dismiss() {
-    if (dismissed) return;
-    dismissed = true;
-    splash.classList.add("hide");
-    setTimeout(() => splash.remove(), 450);
-  }
-
-  const fallbackTimer = setTimeout(dismiss, 4000);
-
-  video.addEventListener("ended", () => {
-    clearTimeout(fallbackTimer);
-    dismiss();
-  });
-
-  video.addEventListener("error", () => {
-    clearTimeout(fallbackTimer);
-    dismiss();
-  });
-
-  video.muted = false;
-  const playPromise = video.play();
-  if (playPromise && playPromise.catch) {
-    playPromise.catch(() => {
-      video.muted = true;
-      video.play().catch(() => dismiss());
-    });
-  }
-})();
 
 /* ================= SAQLASH ================= */
 function savePin(item) {
@@ -258,57 +222,14 @@ function savePin(item) {
   showToast(t("toast_pin_saved"));
 }
 
-/* ================= REKLAMA ================= */
-const AD_LINK = "https://asiafilm.org/4/a60a6b2653d0de75838037d5fa8d667d";
-
-function fitAdFrame(box, frame) {
-  const boxW = box.clientWidth;
-  const boxH = box.clientHeight;
-  if (!boxW || !boxH) return;
-
-  const virtualW = 380;
-  const scale = Math.min(1, boxW / virtualW);
-  frame.style.width = virtualW + "px";
-  frame.style.height = (boxH / scale) + "px";
-  frame.style.transform = `scale(${scale})`;
-}
-
-function createAdPinCard() {
-  const pin = document.createElement("div");
-  pin.className = "pin ad-pin";
-
-  const box = document.createElement("div");
-  box.className = "ad-box ad-link";
-
-  const label = document.createElement("span");
-  label.className = "ad-label";
-  label.dataset.i18n = "ad_label";
-  label.textContent = t("ad_label");
-
-  const frame = document.createElement("iframe");
-  frame.className = "ad-frame";
-  frame.src = AD_LINK;
-  frame.loading = "lazy";
-  frame.title = "Advertisement";
-  frame.setAttribute("scrolling", "auto");
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
-
-  box.append(label, frame);
-  pin.appendChild(box);
-
-  requestAnimationFrame(() => fitAdFrame(box, frame));
-  window.addEventListener("resize", () => fitAdFrame(box, frame));
-
-  return pin;
-}
-
 /* ================= PIN KARTA ================= */
-/* Rasmni view.html da ochish */
+/* Rasm sahifasini ochish: p/<id>.html (build.py yaratadi) */
+function pageUrlFor(item) {
+  const file = item.photo.split("?")[0].split("/").pop();
+  return "p/" + file.replace(/\.[^.]+$/, "") + ".html";
+}
 function openView(item) {
-  const src = isRemote(item.photo)
-    ? item.photo
-    : (remoteImageSrc(item.photo) || resolveImageSrc(item.photo));
-  location.href = "view.html?img=" + encodeURIComponent(src);
+  location.href = pageUrlFor(item);
 }
 
 function createPinCard(item) {
@@ -367,7 +288,7 @@ function createPinCard(item) {
   pin.addEventListener("contextmenu", e => e.preventDefault());
   pin.addEventListener("dragstart", e => e.preventDefault());
 
-  // Bir marta bosilganda rasm view.html da ochiladi
+  // Bir marta bosilganda rasm rasm sahifasida ochiladi
   pin.addEventListener("click", e => {
     if (e.target.closest(".pin-menu-btn, .pin-popup")) return;
     openView(item);
@@ -381,17 +302,13 @@ async function init() {
   const feed = document.getElementById("feed");
   const empty = document.getElementById("emptyState");
   try {
-    const items = (await loadGallery()).filter(item => item.photo || item.ads);
+    const items = (await loadGallery()).filter(item => item.photo);
     if (!items.length) {
       empty.hidden = false;
       return;
     }
     items.forEach(item => {
-      if (item.ads && item.ads.toLowerCase() === "on") {
-        feed.appendChild(createAdPinCard());
-      } else if (item.photo) {
-        feed.appendChild(createPinCard(item));
-      }
+      if (item.photo) feed.appendChild(createPinCard(item));
     });
   } catch (err) {
     empty.hidden = false;
@@ -401,5 +318,4 @@ async function init() {
 }
 
 document.addEventListener("click", closeAllPopups);
-initLangPicker(document.getElementById("langPicker"));
 init();

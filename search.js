@@ -222,12 +222,13 @@ function savePin(item) {
   showToast(t("toast_pin_saved"));
 }
 
-/* Rasmni view.html da ochish */
+/* Rasm sahifasini ochish: p/<id>.html (build.py yaratadi) */
+function pageUrlFor(item) {
+  const file = item.photo.split("?")[0].split("/").pop();
+  return "p/" + file.replace(/\.[^.]+$/, "") + ".html";
+}
 function openView(item) {
-  const src = isRemote(item.photo)
-    ? item.photo
-    : (remoteImageSrc(item.photo) || resolveImageSrc(item.photo));
-  location.href = "view.html?img=" + encodeURIComponent(src);
+  location.href = pageUrlFor(item);
 }
 
 function createPinCard(item) {
@@ -286,7 +287,7 @@ function createPinCard(item) {
   pin.addEventListener("contextmenu", e => e.preventDefault());
   pin.addEventListener("dragstart", e => e.preventDefault());
 
-  // Bir marta bosilganda rasm view.html da ochiladi
+  // Bir marta bosilganda rasm rasm sahifasida ochiladi
   pin.addEventListener("click", e => {
     if (e.target.closest(".pin-menu-btn, .pin-popup")) return;
     openView(item);
